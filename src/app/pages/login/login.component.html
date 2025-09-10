@@ -1,0 +1,33 @@
+<div class="login-wrapper">
+    <div class="login-card">
+      <h2>Portal Notícias</h2>
+      <p class="subtitle">Faça login para continuar</p>
+  
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" formControlName="email" placeholder="Digite seu email" />
+          <small *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+            Email inválido
+          </small>
+        </div>
+  
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" formControlName="password" placeholder="Digite sua senha" />
+          <small *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+            A senha deve ter pelo menos 6 caracteres
+          </small>
+        </div>
+  
+        <button type="submit" [disabled]="loginForm.invalid">Entrar</button>
+      </form>
+  
+      <p class="register-text">
+        Não tem conta? <a href="#">Cadastre-se</a>
+      </p>
+  
+      <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+    </div>
+  </div>
+  
